@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-linear-to-br from-slate-50 via-sky-50 to-emerald-50 dark:from-slate-950 dark:via-slate-900 dark:to-sky-950">
+
+      <section className="mx-auto max-w-7xl px-6 py-24 text-center">
+
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/70 px-4 py-1.5 text-sm text-sky-700 backdrop-blur dark:border-sky-900 dark:bg-slate-900/70 dark:text-sky-300">
+          <Sparkles className="h-4 w-4" />
+          AI-powered rental analytics
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl lg:text-6xl">
+          Rent A Car Dashboard
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+          Manage bookings, monitor your fleet, track revenue, and uncover
+          business insights with a modern car rental admin dashboard.
+        </p>
+
+        <div className="mt-10">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center justify-center rounded-xl bg-sky-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-sky-700"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Open Dashboard
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
         </div>
-      </main>
-    </div>
+
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <div className="grid gap-6 md:grid-cols-3">
+
+          <div className="rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-sky-950 dark:bg-slate-900/80">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Fleet Monitoring
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Track vehicle availability, maintenance, and rental activity
+              across your entire fleet.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-sky-950 dark:bg-slate-900/80">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              Booking Management
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Manage customer bookings, monitor overdue returns, and keep
+              operations running smoothly.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-sky-100 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-sky-950 dark:bg-slate-900/80">
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              AI Business Insights
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Discover trends in bookings, revenue, and vehicle usage with
+              AI-powered recommendations.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
   );
 }
